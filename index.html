@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mafia UI</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Mafia UI</p>
+        <h1>Спортивная Мафия</h1>
+        <p class="hero-text">
+          Удобный UI для ведения игры: добавляйте игроков, назначайте роли, управляйте столом
+          и показывайте публичный экран для участников.
+        </p>
+      </div>
+      <div class="hero-rules">
+        <h2>Правила раздачи</h2>
+        <ul>
+          <li>8 игроков: 1 Дон, 1 Мафия, 1 Шериф, 5 Мирных</li>
+          <li>9 игроков: 1 Дон, 2 Мафии, 1 Шериф, 5 Мирных</li>
+          <li>10 игроков: 1 Дон, 2 Мафии, 1 Шериф, 6 Мирных</li>
+        </ul>
+      </div>
+    </header>
+
+    <nav class="view-switcher" aria-label="Выбор стола">
+      <button id="adminViewButton" type="button" class="view-button" data-view="admin">Стол ведущего</button>
+      <button id="publicViewButton" type="button" class="view-button" data-view="public">Публичный стол</button>
+    </nav>
+
+    <main>
+      <section id="adminView" class="view-panel">
+        <div class="layout">
+          <section class="panel controls-panel">
+            <div class="panel-heading">
+              <h2>Игроки</h2>
+              <span id="playerCount" class="counter">0 игроков</span>
+            </div>
+
+            <form id="playerForm" class="player-form">
+              <label class="sr-only" for="playerName">Имя игрока</label>
+              <input id="playerName" name="playerName" type="text" maxlength="40" placeholder="Введите имя игрока">
+              <button type="submit">Добавить</button>
+            </form>
+
+            <div class="bulk-block">
+              <label for="bulkNames">Быстрое добавление, по одному имени в строке</label>
+              <textarea id="bulkNames" rows="6" placeholder="Аня&#10;Борис&#10;Вика"></textarea>
+              <button id="bulkAddButton" type="button" class="secondary-button">Добавить список</button>
+            </div>
+
+            <div class="action-grid">
+              <button id="dealButton" type="button">Раздать роли</button>
+              <button id="shuffleNumbersButton" type="button" class="secondary-button">Перемешать номера</button>
+              <button id="resetStatusButton" type="button" class="secondary-button">Все снова живы</button>
+              <button id="clearButton" type="button" class="danger-button">Очистить стол</button>
+            </div>
+
+            <p id="statusMessage" class="status-message" aria-live="polite">
+              Добавьте от 8 до 10 игроков для автоматической раздачи ролей.
+            </p>
+          </section>
+
+          <section class="panel board-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Стол ведущего</h2>
+                <p id="gameOutcome" class="game-outcome" hidden></p>
+              </div>
+              <button id="gameToggleButton" type="button" class="secondary-button">Начать игру</button>
+            </div>
+
+            <div id="playersBoard" class="players-board empty-state">
+              Пока нет игроков. Добавьте участников слева.
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="publicView" class="view-panel" hidden>
+        <section class="panel public-panel">
+          <div class="panel-heading public-heading">
+            <div>
+              <h2>Публичный стол</h2>
+            </div>
+            <span id="publicPlayerCount" class="counter">0 игроков</span>
+          </div>
+
+          <div id="publicBoard" class="public-board empty-state">
+            Пока нет игроков. Откройте админский стол и добавьте участников.
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <template id="playerCardTemplate">
+    <article class="player-card">
+      <div class="player-card-top">
+        <div class="player-meta">
+          <input class="player-number-input" type="number" inputmode="numeric" min="1" step="1" placeholder="—">
+          <div class="player-text">
+            <input class="player-name-input" type="text" maxlength="40" placeholder="Имя игрока">
+            <p class="player-role-label"></p>
+          </div>
+        </div>
+        <button type="button" class="remove-button" title="Удалить игрока">✕</button>
+      </div>
+
+      <div class="badges"></div>
+
+      <div class="player-controls">
+        <label>
+          Роль
+          <select class="role-select">
+            <option value="civilian">Мирный житель</option>
+            <option value="sheriff">Шериф</option>
+            <option value="mafia">Мафия</option>
+            <option value="don">Дон</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="player-footer">
+        <div class="player-actions">
+          <button type="button" class="ghost-button eliminate-button" data-elimination="killed">Убит</button>
+          <button type="button" class="ghost-button exile-button" data-elimination="exiled">Изгнан</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="publicCardTemplate">
+    <article class="public-card">
+      <div class="public-card-top">
+        <span class="public-number"></span>
+        <span class="public-status"></span>
+      </div>
+      <h3 class="public-name"></h3>
+      <p class="public-life"></p>
+    </article>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
